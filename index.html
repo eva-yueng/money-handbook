@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loonie's Money Handbook</title>
+<meta name="description" content="A pocket handbook for investing in Canada: TFSA, FHSA, RRSP, RESP, ETF examples, where to buy and what it costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly dog explaining money in plain words. Short lines, no jargon.
+   IDEA: a pocket handbook: one narrow column, tap a page to open it.
+   PICTURE: Loonie the dog at the top, wagging.
+   COLOUR and TYPE: warm paper, ink, sky-blue, golden dog, red accent; Fredoka heads + Nunito.
+   LAYOUT: one column up to 600px: cover, the order, grouped tap-to-open pages, links, small print. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14191f);--ink:light-dark(#1d1d1f,#f1f3f5);--mute:light-dark(#5d6168,#a9b2bb);--water:light-dark(#2f86c4,#5aaee6);--gold:#e0a43a;--red:#d93a2b;--green:#2f9e5b;--pale:light-dark(#eef5fa,#1d2731);--rule:light-dark(#d9e2e8,#2d3a45);--bub:light-dark(#fff,#222d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .35em}
+p{margin:.3em 0 .8em}
+a{color:var(--water);font-weight:700;text-underline-offset:3px}
+.book{max-width:600px;margin:0 auto;padding:clamp(20px,5vw,40px) 16px 48px;background:var(--bg)}
+@media(min-width:700px){body{background:light-dark(#f1eadb,#0d1217)}.book{margin:28px auto;border-radius:32px;box-shadow:0 10px 40px rgba(0,0,0,.12);padding:40px 32px 56px}}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mute{color:var(--mute)}.sm{font-size:14px}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="book">
+
+<style>
+.cover{text-align:center;background:linear-gradient(180deg,var(--pale),transparent);border-radius:28px;padding:20px 12px 4px}
+.cover h1{font-size:clamp(34px,9vw,48px);line-height:1.02;margin:6px 0 8px}
+.dog{width:132px;height:132px}
+.dog .tail{transform-origin:96px 78px;animation:wag 1.2s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-18deg)}}
+.bubble{position:relative;background:var(--bub);border:2px solid var(--ink);border-radius:18px;padding:12px 16px;font-weight:600;text-align:left;margin:24px 0 6px}
+.bubble::before{content:"";position:absolute;left:50%;top:-11px;width:18px;height:18px;margin-left:-9px;background:var(--bub);border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+</style>
+<section class="cover">
+ <svg class="dog" viewBox="0 0 120 120" role="img" aria-label="Loonie the dog">
+  <path class="tail" d="M92 80 q18 -6 20 -26" stroke="var(--gold)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="62" cy="88" rx="34" ry="24" fill="var(--gold)"/>
+  <ellipse cx="62" cy="96" rx="20" ry="12" fill="#f6dcae"/>
+  <rect x="38" y="98" width="10" height="16" rx="5" fill="var(--gold)"/><rect x="72" y="98" width="10" height="16" rx="5" fill="var(--gold)"/>
+  <circle cx="54" cy="50" r="28" fill="var(--gold)"/>
+  <path d="M28 34 q-12 18 -2 34 q8 -4 10 -20z" fill="#9a6420"/><path d="M80 34 q12 18 2 34 q-8 -4 -10 -20z" fill="#9a6420"/>
+  <ellipse cx="54" cy="60" rx="15" ry="11" fill="#f6dcae"/>
+  <circle cx="45" cy="46" r="3.6" fill="#1d1d1f"/><circle cx="63" cy="46" r="3.6" fill="#1d1d1f"/>
+  <circle cx="46" cy="45" r="1.2" fill="#fff"/><circle cx="64" cy="45" r="1.2" fill="#fff"/>
+  <ellipse cx="54" cy="56" rx="5" ry="3.6" fill="#1d1d1f"/>
+  <path d="M48 63 q6 6 12 0" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M40 74 q14 6 28 0" stroke="var(--red)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="54" cy="80" r="5" fill="var(--red)"/>
+ </svg>
+ <h1>Loonie's Money Handbook</h1>
+ <div class="bubble">Hi, I'm Loonie! Money in Canada goes in <b>buckets</b>. Each bucket has its own tax rules. I'll show you which to fill first, what to put in, and where to buy it.</div>
+</section>
+
+<style>
+.order{list-style:none;margin:22px 0 8px;padding:0;display:grid;gap:8px;counter-reset:s}
+.order li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--pale);border-radius:16px;padding:10px 14px;counter-increment:s}
+.order li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--water);color:#fff;display:grid;place-items:center;font:600 18px Fredoka,sans-serif}
+.order li:not(:last-child)::after{content:"";position:absolute;left:30px;top:100%;height:8px;border-left:3px dotted var(--water)}
+.order li{position:relative}
+.order li.hot::before{content:"!";background:var(--red)}
+.order b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.order span{font-size:15px;color:var(--mute)}
+h2.s{font-size:24px;margin:32px 0 10px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;margin:14px 0 0;border-bottom:1px solid var(--rule)}
+.jump a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 14px;min-height:40px;display:grid;place-items:center;border:2px solid var(--rule);border-radius:99px;background:var(--bg)}
+.jump a:hover{border-color:var(--water)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+</style>
+<nav class="jump" aria-label="Jump to"><a href="#s1">Buckets</a><a href="#s2">What to buy</a><a href="#s3">Smart habits</a><a href="#s4">Where to buy</a><a href="#s5">Good to know</a></nav>
+<h2 class="s">Fill them in this order</h2>
+<ol class="order">
+ <li><div><b>Savings account</b><span>Your rainy-day money. Fill it first.</span></div></li>
+ <li class="hot"><div><b>Job match (if you get one)</b><span>Your boss adds free money to your RRSP. Always take it.</span></div></li>
+ <li><div><b>TFSA</b><span>Grows with no tax, ever.</span></div></li>
+ <li><div><b>FHSA</b><span>Only if you might buy a first home.</span></div></li>
+ <li><div><b>RRSP</b><span>Best once you have a full-time job.</span></div></li>
+</ol>
+<p class="sm mute">All full? A regular (non-registered) account is the overflow. It works the same way, but you pay tax on the gains.</p>
+
+<style>
+.pg{border:2px solid var(--ink);border-radius:20px;margin:12px 0;background:var(--bg);overflow:hidden;box-shadow:0 4px 0 var(--ink)}
+.pg:hover{transform:translateY(-1px)}.pg{transition:transform .15s}
+.pg>summary{list-style:none;cursor:pointer;min-height:64px;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pg>summary::-webkit-details-marker{display:none}
+.pg>summary h3{font-size:21px;margin:0}
+.pg>summary small{display:block;color:var(--mute);font-size:14px;font-family:Nunito,sans-serif;font-weight:600}
+.pg>summary::after{content:"+";font:600 26px Fredoka,sans-serif;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg)}
+.bd{font:600 15px Fredoka,sans-serif;font-style:normal;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;transform:rotate(-4deg)}
+.pg[open]>summary::after{content:"–"}
+.pg[open]>summary{background:var(--pale)}
+.in{padding:4px 16px 18px}
+.say{background:var(--pale);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tags span{padding:4px 12px;border-radius:99px;font-size:14px;font-weight:700;color:#fff}
+.g{background:var(--green)}.r{background:var(--red)}
+.in ul{margin:0 0 10px;padding-left:1.1em}.in li{margin:.4em 0}
+.in h4{font-size:18px;margin:18px 0 4px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.facts div{background:var(--pale);border-radius:14px;padding:10px 12px}
+.facts b{display:block;font:600 22px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere}
+.pg .drop{border:2px solid var(--red);border-radius:14px;margin-top:12px;overflow:hidden;background:light-dark(#fdf1ef,#2a1c1c)}
+.pg .drop>summary{cursor:pointer;list-style:none;min-height:48px;padding:10px 14px;display:flex;background:none;justify-content:space-between;align-items:center;gap:10px;font:600 19px Fredoka,sans-serif}
+.drop>summary::-webkit-details-marker{display:none}
+.pg .drop>summary::after{content:"+";font-size:26px;color:var(--red);background:none;width:auto;height:auto;display:block}
+.pg .drop[open]>summary::after{content:"–"}
+.drop .dbody{padding:0 14px 14px}
+.out{border:2px dashed var(--rule);border-radius:16px;padding:12px 14px;margin:14px 0}
+.out h4{margin:0 0 8px}.out ul{margin-bottom:8px}
+.eg{background:var(--pale);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:600}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+.try{border-top:2px dashed var(--rule);margin-top:14px;padding-top:12px}
+.try label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.try output{color:var(--water)}
+.try input{width:100%;accent-color:var(--water);height:34px}
+.big{font:600 30px/1.1 Fredoka,sans-serif}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-weight:700;margin:6px 0}
+.tr{height:20px;border-radius:99px;background:var(--pale);position:relative;overflow:hidden}
+.tr i{position:absolute;top:0;bottom:0;background:var(--water);transition:all .3s}.tr i.h{background:var(--gold)}
+.tr b{position:absolute;top:0;bottom:0;left:40%;width:2px;background:var(--ink)}
+.etf{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--rule)}
+.etf b{font:600 19px Fredoka,sans-serif}.etf span{font-size:15px}.etf em{font-style:normal;font-size:13px;font-weight:700;color:var(--mute);text-align:right}
+.etf .t{grid-column:2/4;font-size:12px;font-weight:700;color:var(--water)}
+.what{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.what b{font-family:Fredoka,sans-serif;font-weight:600}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:12px 0}
+.step i{font:600 17px Fredoka,sans-serif;font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--water);color:#fff;display:grid;place-items:center}
+.step p{margin:0}
+.brk{background:var(--pale);border-radius:16px;padding:12px 14px;margin:10px 0}
+.brk h4{margin:0 0 6px}.brk .tags{margin:0 0 6px}.brk ul{margin:0 0 6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cmp div{background:var(--pale);border-radius:14px;padding:10px 12px}
+.cmp b{display:block;font:600 24px/1.1 Fredoka,sans-serif}
+.links{list-style:none;padding:0!important;margin:0}.links li{margin:0;border-top:1px solid var(--rule);padding:10px 0}
+</style>
+
+<h2 class="s" id="s1">The buckets</h2>
+
+<details class="pg"><summary><i class="bd" style="--c:#2f86c4">$</i><div><h3>Savings account</h3><small>Your rainy-day bucket</small></div></summary><div class="in">
+ <div class="say">It's a piggy bank that pays you a little to keep your money. You can grab it any day.</div>
+ <div class="tags"><span class="g">Take it out anytime</span><span class="r">Interest is taxed</span></div>
+ <ul><li>Keep <b>3 months of bills</b> here.</li><li>This is not investing. It's your safety net, so a surprise bill never forces you to sell investments.</li><li>Online banks usually pay more.</li><li>Protected by CDIC up to $100,000 if your bank fails. <a href="#safety">More</a></li></ul>
+ <div class="out"><h4>Taking money out</h4><div class="tags"><span class="g">Taking it out: no tax</span><span class="r">Interest: taxed</span></div><ul><li>It's your own cash, so pulling it out is never taxed.</li><li>The tax is on the <b>interest</b> you earned. It counts as income that year, whether you take it out or not.</li></ul><div class="eg">Earned $200 of interest? That $200 is added to your income and taxed like pay.</div></div>
+ <div class="facts"><div><span class="sm mute">Limit</span><b>None</b></div><div><span class="sm mute">Risk</span><b>Very low</b></div></div>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#26874c">TF</i><div><h3>TFSA</h3><small>Tax-Free Savings Account</small></div></summary><div class="in">
+ <div class="say">It's a magic backpack. Whatever grows inside is yours, and the taxman can't touch it.</div>
+ <div class="tags"><span class="g">No tax on growth</span><span class="g">Tax-free to take out</span></div>
+ <ul><li>The backpack is empty until you <b>put something in it</b>: ETFs, stocks, bonds. Cash alone barely grows.</li><li>You put in money you already paid tax on.</li><li>Space starts the year you turn 18 and piles up, even if you never open one.</li><li>Take money out anytime. That space comes back <b>next January 1</b>, not sooner.</li><li>Put in more than your space? A 1% fine each month.</li><li>You can have TFSAs at a few places, but they share one limit.</li></ul>
+ <div class="out"><h4>Taking money out</h4><div class="tags"><span class="g">Out: tax-free</span></div><ul><li>Take out anything, anytime: your money and all the growth. $0 tax.</li><li>It doesn't count as income, so it doesn't raise your tax bill.</li><li>That space comes back next January 1.</li></ul><div class="eg">Put in $10,000 and it grew to $15,000? Take out $15,000 and pay $0 tax.</div></div>
+ <div class="facts"><div><span class="sm mute">New space in 2027</span><b class="num">$7,500</b></div><div><span class="sm mute">Total since 2009</span><b class="num">$116,500</b></div></div>
+ <div class="try"><label for="age">How old are you? <output id="ageO"></output></label><input id="age" type="range" min="16" max="70" value="22">
+  <p class="sm mute" style="margin:6px 0 0">Your TFSA space, if you've never used it (about):</p><div class="big num" id="room"></div><div class="sm mute" id="roomN"></div></div>
+ <p class="src">Sources: <a href="https://www.advisor.ca/tax/tax-strategies/tfsa-dollar-limit-rises-to-7500-in-2027-cra/" target="_blank" rel="noopener">2027 limit</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account.html" target="_blank" rel="noopener">CRA TFSA page</a></p>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#b9791a">FH</i><div><h3>FHSA</h3><small>First Home Savings Account</small></div></summary><div class="in">
+ <div class="say">It's a house-shaped piggy bank, and the government pays you to fill it.</div>
+ <div class="tags"><span class="g">Tax break going in</span><span class="g">No tax for your home</span></div>
+ <ul><li>Only for your <b>first home</b>. You must be 18 or older.</li><li>Your space starts the day you open it. So open one early, even with $0.</li><li>Didn't use all of this year's? Carry up to $8,000 over, so up to $16,000 in one year.</li><li>Never buy a home? Move it to your RRSP. Nothing lost.</li></ul>
+ <div class="out"><h4>Taking money out</h4><div class="tags"><span class="g">For a first home: tax-free</span><span class="r">For anything else: taxed</span></div><ul><li><b>Home:</b> tax-free if you're a first-time buyer in Canada, have a signed agreement to buy or build before October 1 of the year after you take it out, and plan to live there.</li><li><b>Anything else:</b> taxed as income, and the bank holds back 10% to 30% up front.</li><li><b>No home?</b> Move it to your RRSP tax-free.</li></ul><div class="eg">Saved $40,000 and bought your first home? $0 tax.</div></div>
+ <div class="facts"><div><span class="sm mute">Each year</span><b class="num">$8,000</b></div><div><span class="sm mute">Total ever</span><b class="num">$40,000</b></div></div>
+ <p class="src">Sources: <a href="https://www.wealthsimple.com/en-ca/learn/fhsa-faqs" target="_blank" rel="noopener">Wealthsimple FHSA FAQ</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html" target="_blank" rel="noopener">CRA FHSA page</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawals-transfers-out-your-fhsas.html" target="_blank" rel="noopener">Withdrawals</a></p>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#d93a2b">RR</i><div><h3>RRSP</h3><small>Retirement Savings Plan</small></div></summary><div class="in">
+ <div class="say">It's like burying a bone for later. You get a tax treat today, and you pay a little tax when you dig it up in old age.</div>
+ <div class="tags"><span class="g">Tax break going in</span><span class="r">Taxed when taken out</span></div>
+ <ul><li>Your space = <b>18% of what you earned last year</b>, up to a max.</li><li>Best when you earn more, because the tax break is bigger.</li><li>Put money in during the first 60 days of the year and you can still count it for last year's taxes (March 1, 2027 for 2026).</li></ul>
+ <div class="out"><h4>Taking money out</h4><div class="tags"><span class="r">Out: taxed as income</span></div><ul><li>Whatever you take out is added to your income that year and taxed like pay. That space is gone for good.</li><li>The bank holds some back right away: <b>10%</b> up to $5,000, <b>20%</b> from $5,001 to $15,000, <b>30%</b> over $15,000 (less in Quebec). It's a down payment on your tax. At tax time you may owe more, or get some back.</li><li>Best time to take it out: when you earn less, like retirement. At 71 it turns into a paycheque account (a RRIF), and each payout is taxed.</li><li><b>Exception:</b> the Home Buyers' Plan lets you borrow up to $60,000 for a first home with no tax, then pay it back over 15 years.</li></ul><div class="eg">Take out $5,000 and you get $4,500. $500 goes to the tax office for now.</div></div>
+ <div class="facts"><div><span class="sm mute">Max in 2027</span><b class="num">$35,390</b></div><div><span class="sm mute">Earned $60,000? Your space:</span><b class="num">$10,800</b></div></div>
+ <details class="drop"><summary>Job match = free money</summary><div class="dbody"><b>Your boss adds money when you do.</b> Always take it first.<br>Say they match up to 4% of a $60,000 pay: you put in $2,400, they add $2,400.</div></details>
+ <p class="src">Sources: <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" target="_blank" rel="noopener">CRA limits table</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans.html" target="_blank" rel="noopener">CRA RRSP page</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/making-withdrawals/tax-rates-on-withdrawals.html" target="_blank" rel="noopener">Withdrawal tax rates</a></p>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#4b6b88">RE</i><div><h3>RESP</h3><small>For a kid's school</small></div></summary><div class="in">
+ <div class="say">It's a school fund for a child, and the government throws in a treat.</div>
+ <div class="tags"><span class="g">Government adds 20%</span></div>
+ <ul><li>Put in $2,500 a year and the government adds <b>$500</b>.</li><li>The extra money stops after the child turns 17.</li><li>It's used later for college or university.</li></ul>
+ <div class="out"><h4>Taking money out</h4><div class="tags"><span class="g">Your money back: tax-free</span><span class="r">Growth: taxed</span></div><ul><li><b>Your own money</b> comes back tax-free. You already paid tax on it.</li><li><b>Grant + growth</b> go to the student for school. It's taxed as the student's income, but students earn little, so the tax is usually tiny or $0.</li><li><b>Kid doesn't study?</b> The grant goes back to the government. Your growth is taxed at your rate plus an extra 20%, unless you move up to $50,000 into your RRSP.</li></ul><div class="eg">Put in $25,000 and it grew to $40,000? Your $25,000 is tax-free. The $15,000 of growth is the student's income.</div></div>
+ <div class="facts"><div><span class="sm mute">Total you can add</span><b class="num">$50,000</b></div><div><span class="sm mute">Free money, max</span><b class="num">$7,200</b></div></div>
+ <p class="src">Sources: <a href="https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html" target="_blank" rel="noopener">Education savings grant</a> · <a href="https://www.canada.ca/en/services/benefits/education/education-savings/managing-plan.html" target="_blank" rel="noopener">Taking money out</a></p>
+</div></details>
+
+<h2 class="s" id="s2">What to put in the bucket</h2>
+
+<details class="pg"><summary><i class="bd" style="--c:#2f86c4">?</i><div><h3>The basics</h3><small>GIC, bond, stock, ETF</small></div></summary><div class="in">
+ <div class="say">A bucket is just a container. These are the things you pour in.</div>
+ <div class="what">
+  <b>GIC</b><span>Lend a bank money for a set time. Safe, slow.</span>
+  <b>Bond</b><span>A loan to a government or company. Calmer.</span>
+  <b>Stock</b><span>A tiny piece of one company. Bumpy.</span>
+  <b>ETF</b><span>One basket holding lots of stocks or bonds. Buy it like a stock. Cheap and spread out.</span>
+  <b>Mutual fund</b><span>Also a basket, but a manager picks and it usually costs more. See Fees.</span>
+ </div>
+ <ul style="margin-top:12px"><li>Every ETF has a short name called a <b>ticker</b>, like XEQT. That's what you search for when you buy.</li><li>Money you need in under 2 years? Keep it in savings, not stocks.</li><li>Stocks go down sometimes, even 20% or more. Money you won't touch for 5+ years has time to recover.</li></ul>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#26874c">ETF</i><div><h3>ETF examples</h3><small>One-buy, S&amp;P 500, tech, mining</small></div></summary><div class="in">
+ <div class="say">Examples, not advice. The number on the right is the yearly fee (MER). Smaller is better.</div>
+
+ <h4>The "one buy" ETFs</h4>
+ <p class="sm mute" style="margin-top:0">One ticker holds stocks from all over the world and keeps the mix balanced for you. Easiest start.</p>
+ <div class="etf"><b>XEQT</b><span>iShares. 100% stocks.</span><em class="num">~0.2%</em></div>
+ <div class="etf"><b>VEQT</b><span>Vanguard. 100% stocks.</span><em class="num">~0.2%</em></div>
+ <div class="etf"><b>XGRO</b><span>iShares. 80% stocks, 20% bonds. Calmer.</span><em class="num">~0.2%</em></div>
+ <div class="etf"><b>VGRO</b><span>Vanguard. 80% stocks, 20% bonds.</span><em class="num">~0.2%</em></div>
+ <p class="src"><a href="https://etfmarket.cboe.com/canada/en/etf-comparison/XEQT-vs-XGRO" target="_blank" rel="noopener">Compare XEQT and XGRO</a> · <a href="https://etfmarket.cboe.com/canada/en/etf-comparison/VEQT-vs-VGRO" target="_blank" rel="noopener">Compare VEQT and VGRO</a></p>
+
+ <h4>S&amp;P 500: the 500 biggest US companies</h4>
+ <div class="etf"><b>VFV</b><span>Vanguard.</span><em class="num">~0.09%</em><span class="t">Not hedged</span></div>
+ <div class="etf"><b>ZSP</b><span>BMO.</span><em class="num">~0.09%</em><span class="t">Not hedged</span></div>
+ <div class="etf"><b>XUS</b><span>iShares.</span><em class="num">~0.10%</em><span class="t">Not hedged</span></div>
+ <div class="etf"><b>XSP</b><span>iShares. The shielded one.</span><em class="num">~0.1%</em><span class="t">Hedged</span></div>
+ <p class="src"><a href="https://wowa.ca/best-sp-500-etf-canada" target="_blank" rel="noopener">Compare S&amp;P 500 ETFs</a></p>
+
+ <h4>Tech basket</h4>
+ <div class="etf"><b>XQQ</b><span>The Nasdaq-100: big US tech like Apple, Nvidia and Microsoft.</span><em class="num">0.39%</em><span class="t">Hedged</span></div>
+ <div class="etf"><b>ZQQ</b><span>BMO's version of the same thing.</span><em class="num">0.39%</em><span class="t">Hedged</span></div>
+ <div class="etf"><b>XIT</b><span>Canadian tech only (Shopify and friends).</span><em class="num">~0.55%</em></div>
+ <p class="src"><a href="https://etfmarket.cboe.com/canada/en/etf-comparison/ZQQ-vs-XQQ" target="_blank" rel="noopener">Compare XQQ and ZQQ</a> · <a href="https://etfmarket.cboe.com/canada/en/etf-comparison/XIT-vs-TEC" target="_blank" rel="noopener">Compare XIT and TEC (global tech)</a></p>
+
+ <h4>Mining basket</h4>
+ <div class="etf"><b>XMA</b><span>Canadian materials and miners: Agnico Eagle, Barrick, Wheaton.</span><em class="num">~0.6%</em></div>
+ <div class="etf"><b>XBM</b><span>Global base metals like copper: Teck, BHP, Freeport.</span><em></em></div>
+ <div class="etf"><b>XGD</b><span>Gold miners around the world.</span><em></em></div>
+ <p class="src"><a href="https://etfmarket.cboe.com/canada/en/etf-comparison/XBM-vs-XMA" target="_blank" rel="noopener">Compare XBM and XMA</a> · <a href="https://etfmarket.cboe.com/canada/en/etf-comparison/XMA-vs-XGD" target="_blank" rel="noopener">Compare XMA and XGD</a></p>
+
+ <div class="say" style="margin-top:14px">Think of the tech and mining baskets as <b>spice, not the meal</b>. They hold fewer things, swing a lot, and cost more. Many people use a one-buy ETF as the meal and add a little spice on top.</div>
+ <p class="src">Fees move around. Always check the fund's own page before you buy.</p>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#4b6b88">H</i><div><h3>Hedged or not?</h3><small>When you buy US stocks</small></div></summary><div class="in">
+ <div class="say">Buying US stocks means you're also betting on the US dollar. <b>Hedged</b> is a shield that blocks the dollar's ups and downs. <b>Not hedged</b> means you feel them.</div>
+ <div class="try" style="border:0;margin:0;padding:0">
+  <label for="mk">US stocks this year <output id="mkO"></output></label><input id="mk" type="range" min="-30" max="30" value="10">
+  <label for="cur">US dollar vs ours <output id="curO"></output></label><input id="cur" type="range" min="-15" max="15" value="-5">
+  <div class="bar"><span>Hedged</span><div class="tr"><i class="h" id="hb"></i><b></b></div><span class="num" id="hv"></span></div>
+  <div class="bar"><span>Not hedged</span><div class="tr"><i id="ub"></i><b></b></div><span class="num" id="uv"></span></div>
+  <div class="say" id="fxSay" style="margin-bottom:0"></div>
+ </div>
+ <ul style="margin-top:12px"><li>Hedged: XSP, XQQ, ZQQ. Not hedged: VFV, ZSP, XUS.</li><li>Hedging costs a little each year.</li><li>Over many years the dollar's swings tend to even out, so lots of people skip the shield for stocks.</li></ul>
+</div></details>
+
+<h2 class="s" id="s3">Smart habits</h2>
+
+<details class="pg"><summary><i class="bd" style="--c:#b9791a">%</i><div><h3>Dividends</h3><small>Your investments paying you cash</small></div></summary><div class="in">
+ <div class="say">A dividend is a thank-you payment. Some companies send part of their profit to the people who own a piece of them. You just hold it and cash shows up.</div>
+ <h4>How it works</h4>
+ <div class="step"><i>1</i><p><b>You own a stock or ETF.</b></p></div>
+ <div class="step"><i>2</i><p><b>It pays you cash</b> a few times a year (ETFs: often monthly). On an ETF it's called a <b>distribution</b>.</p></div>
+ <div class="step"><i>3</i><p><b>Spend it or reinvest it.</b> Most brokers can buy more shares with it automatically. That's called <b>DRIP</b>, and it helps your money snowball.</p></div>
+ <p class="sm mute" style="margin:8px 0 0"><b>Yield</b> = how much it pays a year, as a % of the price. A 3% yield means about $3 a year for every $100 you own.</p>
+ <div class="try"><b>Try it</b>
+  <label for="dv">I own <output id="dvO" class="num"></output></label><input id="dv" type="range" min="1000" max="100000" step="1000" value="10000">
+  <label for="dy">Pays each year <output id="dyO"></output></label><input id="dy" type="range" min="0" max="8" step="0.5" value="3">
+  <div class="cmp"><div><span class="sm mute">Per year</span><b class="num" id="dY"></b></div><div><span class="sm mute">Per month, about</span><b class="num" id="dM"></b></div></div></div>
+ <h4>Good to know</h4>
+ <ul><li><b>Not free money.</b> When it pays out, the share price drops by about that amount. You got cash, but the share is worth a bit less.</li><li><b>A huge yield is a warning.</b> It often means the price crashed. Companies can also stop paying.</li><li><b>Low or no dividend is fine.</b> Tech funds like XQQ pay very little because the companies reinvest their profit to grow.</li></ul>
+ <h4>Tax</h4>
+ <div class="facts"><div><span class="sm mute">TFSA, FHSA</span><b>No tax</b></div><div><span class="sm mute">RRSP</span><b>Taxed when you take it out</b></div><div style="grid-column:1/-1"><span class="sm mute">Regular account</span><b>Taxed every year</b></div></div>
+ <p class="src">US dividends inside a TFSA lose about 15% to US tax. Just good to know, not a reason to skip US stocks.</p>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#d93a2b">!</i><div><h3>Research before you buy</h3><small>And ignore the TikTok hype</small></div></summary><div class="in">
+ <div class="say">If a video says "buy XYZ now!", pause. That's an ad for a stock, not a plan for you.</div>
+ <h4>Why the hype videos are risky</h4>
+ <ul><li>The creator may <b>already own it</b>, or be paid to talk about it. Their gain comes when you buy.</li><li>You only see the winners. The picks that flopped get deleted.</li><li>By the time it's on your feed, the price has often already jumped.</li><li>They don't know your goals, your timeline, or how much you can afford to lose.</li></ul>
+ <h4>Ask these 5 questions first</h4>
+ <div class="step"><i>1</i><p><b>What is it, and what does it hold?</b> If you can't explain it in one sentence, wait.</p></div>
+ <div class="step"><i>2</i><p><b>What does it cost?</b> Find the yearly fee (MER).</p></div>
+ <div class="step"><i>3</i><p><b>Why do I want it?</b> Write the reason down. A good reason is a goal, not "everyone's buying it".</p></div>
+ <div class="step"><i>4</i><p><b>How much of my money?</b> Keep risky picks a small slice. Keep the boring one-buy ETF as the base.</p></div>
+ <div class="step"><i>5</i><p><b>Could I sit through a 30% drop?</b> If not, it's too much for you right now.</p></div>
+ <h4>Where to look</h4>
+ <ul><li>The fund's own page and fact sheet (the issuer: iShares, Vanguard, BMO).</li><li>An ETF compare tool to put two side by side.</li><li>Official sources, not a stranger's comments.</li></ul>
+ <h4>Red flags</h4>
+ <ul><li>"Guaranteed", "can't lose", or "secret".</li><li>Pressure to act today, or a DM asking you to send money.</li><li>Anyone who says "send me your login" or wants you to buy through them.</li></ul>
+ <p>Check if someone is allowed to sell investments in Canada: <a href="https://www.aretheyregistered.ca" target="_blank" rel="noopener">aretheyregistered.ca</a>. Learn more at <a href="https://www.getsmarteraboutmoney.ca" target="_blank" rel="noopener">GetSmarterAboutMoney</a> or report scams to the <a href="https://antifraudcentre-centreantifraude.ca" target="_blank" rel="noopener">Canadian Anti-Fraud Centre</a>.</p>
+ <div class="say">Slow and boring wins. Pick a plan, set it to repeat, and stop checking the price every day.</div>
+</div></details>
+
+<h2 class="s" id="s4">Where and how to buy</h2>
+
+<details class="pg"><summary><i class="bd" style="--c:#2f86c4">4</i><div><h3>How to buy, in 4 steps</h3><small>From zero to your first ETF</small></div></summary><div class="in">
+ <div class="step"><i>1</i><p><b>Open the account type you want</b> (TFSA, FHSA, RRSP) at a broker. Have your SIN and ID ready. You usually need to be 18 or 19, depending on your province.</p></div>
+ <div class="step"><i>2</i><p><b>Add money.</b> Link your bank and send it over.</p></div>
+ <div class="step"><i>3</i><p><b>Search the ticker</b> (like XEQT) and tap buy. Depositing alone isn't investing. Cash just sits there until you buy something.</p></div>
+ <div class="step"><i>4</i><p><b>Set it to repeat.</b> A small automatic buy every month beats trying to pick the perfect moment.</p></div>
+ <div class="say">Choose a Canadian-listed ETF (it trades in Canadian dollars). It dodges the currency fee on the next page.</div>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#26874c">$</i><div><h3>Where to buy</h3><small>Brokers and banks</small></div></summary><div class="in">
+ <div class="say">A broker is the app or website where you buy. The big difference between them is what they charge you. Check they're CIPF members before you deposit. <a href="#safety">Why</a></div>
+
+ <h4>Easiest start: $0 per trade</h4>
+ <div class="brk"><h4>Wealthsimple</h4>
+  <div class="tags"><span class="g">$0 per trade</span><span class="r">1.5% on US-listed stuff</span></div>
+  <ul><li>Easy app, good for beginners. TFSA, FHSA, RRSP.</li><li>Buying US-listed stocks or ETFs from a Canadian-dollar account costs a 1.5% currency fee. A Canadian-listed ETF has none.</li></ul>
+  <a href="https://www.wealthsimple.com/en-ca/legal/fees/trade" target="_blank" rel="noopener">Official fees page</a></div>
+ <div class="brk"><h4>Questrade</h4>
+  <div class="tags"><span class="g">$0 per trade</span><span class="r">Small extra fees</span></div>
+  <ul><li>Stock and ETF buys and sells are $0. Tiny exchange fees can still apply.</li><li>Covers TFSA, FHSA, RRSP and RESP.</li><li>Mutual funds cost $9.95 a trade. Converting currency costs extra.</li></ul>
+  <a href="https://www.questrade.com/pricing/self-directed-commissions-plans-fees/transaction" target="_blank" rel="noopener">Official fees page</a></div>
+ <div class="brk"><h4>Qtrade</h4>
+  <div class="tags"><span class="g">$0 per trade</span><span class="g">No quarterly fee</span></div>
+  <ul><li>Stocks, ETFs and mutual funds became $0 in October 2025, and the quarterly account fee went away.</li></ul>
+  <a href="https://www.qtrade.ca/en/investor/about/news/Qtrade-moves-to-0-commission-trading.html" target="_blank" rel="noopener">Qtrade announcement</a></div>
+
+ <h4>At your bank</h4>
+ <div class="brk">
+  <div class="tags"><span class="r">About $7 to $10 a trade</span><span class="g">Everything in one place</span></div>
+  <ul><li><b>TD Direct Investing:</b> $9.99 a trade, but some ETFs are $0. The Easy Trade app gives the first 50 stock trades a year free.</li><li><b>RBC Direct Investing:</b> has GoSmart, a phone app for TFSA, RRSP and FHSA.</li><li><b>CIBC Investor's Edge:</b> about $6.95 a trade, with a list of commission-free ETFs.</li><li><b>BMO InvestorLine, Scotia iTRADE, Desjardins:</b> the same idea, from those banks.</li><li><b>National Bank Direct Brokerage:</b> says $0 on stocks and ETFs.</li><li>Monthly ETF buys at $9.99 add up: 12 buys is about $120 a year. Check each fee page before you open one.</li></ul>
+  <a href="https://www.td.com/ca/en/investing/direct-investing/pricing?tdtab=4" target="_blank" rel="noopener">TD fees</a> · <a href="https://www.rbcdirectinvesting.com/pricing/" target="_blank" rel="noopener">RBC fees</a> · <a href="https://www.moneysense.ca/save/investing/best-online-brokers-in-canada/" target="_blank" rel="noopener">Broker rankings</a></div>
+
+ <h4>For people who trade a lot</h4>
+ <div class="brk"><h4>Moomoo</h4>
+  <div class="tags"><span class="r">Small per-share fees</span><span class="g">No account fees</span></div>
+  <ul><li>Canadian stocks and ETFs cost about C$0.0149 a share, minimum C$1.49.</li><li>You can hold US and Canadian dollars together, so no currency fee.</li><li>TFSA and RRSP only. No FHSA or RESP.</li></ul>
+  <a href="https://www.moomoo.com/ca/learn/moomoo-canada-fees" target="_blank" rel="noopener">Moomoo fees</a></div>
+ <div class="brk"><h4>Interactive Brokers</h4>
+  <div class="tags"><span class="r">Not for a first account</span></div>
+  <ul><li>About C$0.01 a share, C$1 minimum. Canadians don't get the free tier.</li><li>Huge choice of markets, but the platform is complicated.</li><li>Offers TFSA, RRSP and FHSA.</li></ul>
+  <a href="https://www.interactivebrokers.ca/en/accounts/individual.php" target="_blank" rel="noopener">Interactive Brokers accounts</a></div>
+
+ <h4>Not for ETFs</h4>
+ <div class="brk"><h4>Robinhood</h4>
+  <div class="tags"><span class="r">Crypto only in Canada</span></div>
+  <ul><li>Robinhood started in Canada in July 2026, but only for crypto. You can't buy ETFs there or open a TFSA or RRSP.</li></ul>
+  <a href="https://robinhood.com/ca/en/support/articles/trading-fees" target="_blank" rel="noopener">Robinhood Canada fees</a></div>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#d93a2b">¢</i><div><h3>Fees</h3><small>The 3 costs, and what they do</small></div></summary><div class="in">
+ <div class="say">Fees are like a tiny leak in the bucket. Small each year, but they add up over decades.</div>
+ <div class="what">
+  <b>MER</b><span>The ETF's yearly fee. Taken out of the fund for you, so you never see a bill. ETFs are around 0.1% to 0.6%. Many bank mutual funds charge 1.5% to 2.5%.</span>
+  <b>Trading</b><span>Charged each time you buy or sell. Now $0 at Wealthsimple, Questrade and Qtrade. Bank brokers mostly still charge.</span>
+  <b>Currency</b><span>Charged when your Canadian dollars turn into US dollars. About 1.5% at Wealthsimple on US-listed buys.</span>
+ </div>
+ <div class="try"><b>See the leak</b>
+  <label for="fm">I invest each month <output id="fmO" class="num"></output></label><input id="fm" type="range" min="50" max="2000" step="50" value="300">
+  <label for="fy">For this many years <output id="fyO"></output></label><input id="fy" type="range" min="5" max="40" value="30">
+  <div class="cmp"><div><span class="sm mute">ETF fee, 0.2%</span><b class="num" id="fa"></b></div><div><span class="sm mute">Mutual fund fee, 2%</span><b class="num" id="fb"></b></div></div>
+  <div class="say" id="fSay" style="margin-bottom:0"></div>
+  <p class="src">Pretend example: it assumes 6% a year before fees. Real returns change every year.</p></div>
+ <ul style="margin-top:12px"><li>Cheapest habit: buy a low-fee ETF, buy a Canadian-listed one, buy often, sell rarely.</li></ul>
+</div></details>
+
+<h2 class="s" id="s5">Good to know</h2>
+
+<details class="pg" id="safety"><summary><i class="bd" style="--c:#26874c">OK</i><div><h3>Is my money safe?</h3><small>If the bank or broker fails</small></div></summary><div class="in">
+ <div class="say">Two safety nets. Neither protects you from the market going down.</div>
+ <div class="facts"><div><span class="sm mute">Savings (CDIC)</span><b class="num">$100,000</b></div><div><span class="sm mute">Investing (CIPF)</span><b class="num">$1 million</b></div></div>
+ <ul style="margin-top:12px"><li><b>CDIC</b> covers bank savings if the bank fails.</li><li><b>CIPF</b> covers your investments if your broker fails. It's counted separately for regular and TFSA accounts, retirement accounts, and RESPs.</li><li>Neither covers a loss because your investments dropped.</li></ul>
+ <p class="src"><a href="https://www.cipf.ca/cipf-coverage/about-cipf-coverage" target="_blank" rel="noopener">CIPF coverage</a> · <a href="https://www.cdic.ca" target="_blank" rel="noopener">CDIC</a></p>
+</div></details>
+
+<details class="pg"><summary><i class="bd" style="--c:#4b6b88">→</i><div><h3>Links to check things</h3><small>The official sources</small></div></summary><div class="in">
+ <ul class="links">
+  <li><a href="https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/account-individuals.html" target="_blank" rel="noopener">CRA My Account</a><br><span class="sm mute">See your exact TFSA, FHSA and RRSP space.</span></li>
+  <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account.html" target="_blank" rel="noopener">TFSA</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html" target="_blank" rel="noopener">FHSA</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans.html" target="_blank" rel="noopener">RRSP</a><br><span class="sm mute">The rules, from the CRA.</span></li>
+  <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" target="_blank" rel="noopener">Yearly limits table</a><br><span class="sm mute">New limits show up here every fall.</span></li>
+  <li><a href="https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html" target="_blank" rel="noopener">Education savings grant</a><br><span class="sm mute">How the RESP's free 20% works.</span></li>
+  <li><a href="https://etfmarket.cboe.com/canada/en/etf-comparison/XEQT-vs-VEQT" target="_blank" rel="noopener">Compare two ETFs side by side</a><br><span class="sm mute">Swap in any tickers on Cboe's ETF page.</span></li>
+ </ul>
+</div></details>
+
+<p class="src" style="margin-top:26px">Numbers checked December 2026. Tax limits are from the Canada Revenue Agency; ETF fees and broker prices come from the fund and broker pages linked above, and they change. ETF names are examples, not recommendations. This is for learning, not financial advice.</p>
+
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-CA');
+const L={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000,2027:7500};
+const room=()=>{const a=+$('age').value,s=Math.max(2009,2027-a+18);let t=0;for(let y=s;y<=2027;y++)t+=L[y];
+ $('ageO').textContent=a;
+ if(a<18){$('room').textContent='$0';$('roomN').textContent='It starts the year you turn 18.';return}
+ $('room').textContent=fmt(t);$('roomN').textContent='Counting from '+s+' to 2027. Take away anything you already put in. Check CRA My Account for the exact number.'};
+$('age').addEventListener('input',room);room();
+const fx=()=>{const m=+$('mk').value/100,c=+$('cur').value/100,u=(1+m)*(1+c)-1,h=m;
+ const sg=v=>(v>=0?'+':'')+(v*100).toFixed(1).replace('.0','')+'%';
+ $('mkO').textContent=sg(m);$('curO').textContent=sg(c);
+ const bar=(el,v)=>{const w=Math.min(Math.abs(v)*130,v>=0?60:40);el.style.left=(v>=0?40:40-w)+'%';el.style.width=w+'%'};
+ bar($('hb'),h);bar($('ub'),u);$('hv').textContent=sg(h);$('uv').textContent=sg(u);
+ $('fxSay').textContent=c<0?'Our dollar got stronger, so the shield helped!':c>0?'Our dollar got weaker, so going without the shield did better.':'The dollar stayed put, so both are the same.'};
+['mk','cur'].forEach(id=>$(id).addEventListener('input',fx));fx();
+const fv=(c,y,fee)=>{const i=(0.06-fee)/12,n=y*12;return c*((Math.pow(1+i,n)-1)/i)};
+const fe=()=>{const c=+$('fm').value,y=+$('fy').value,a=fv(c,y,0.002),b=fv(c,y,0.02);
+ $('fmO').textContent=fmt(c);$('fyO').textContent=y;$('fa').textContent=fmt(a);$('fb').textContent=fmt(b);
+ $('fSay').textContent='The higher fee leaves you about '+fmt(a-b)+' short. Same money in, same market.'};
+['fm','fy'].forEach(id=>$(id).addEventListener('input',fe));fe();
+const dd=()=>{const a=+$('dv').value,y=+$('dy').value;$('dvO').textContent=fmt(a);$('dyO').textContent=y+'%';$('dY').textContent=fmt(a*y/100);$('dM').textContent=fmt(a*y/1200)};
+['dv','dy'].forEach(id=>$(id).addEventListener('input',dd));dd();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+}
+</script>
+</body>
+</html>
