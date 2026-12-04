@@ -146,7 +146,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <details class="pg"><summary><i class="bd" style="--c:#2f86c4">$</i><div><h3>Savings account</h3><small>Your rainy-day bucket</small></div></summary><div class="in">
  <div class="say">It's a piggy bank that pays you a little to keep your money. You can grab it any day.</div>
  <div class="tags"><span class="g">Take it out anytime</span><span class="r">Interest is taxed</span></div>
- <ul><li>Keep <b>3 months of bills</b> here.</li><li>This is not investing. It's your safety net, so a surprise bill never forces you to sell investments.</li><li>Online banks usually pay more.</li><li>Protected by CDIC up to $100,000 if your bank fails. <a href="#safety">More</a></li></ul>
+ <ul><li>Keep <b>3 months of bills</b> here.</li><li>This is not investing. It's your safety net, so a surprise bill never forces you to sell investments.</li><li>Online banks usually pay more.</li><li>Protected by CDIC up to $100,000 if your bank fails.</li></ul>
  <div class="out"><h4>Taking money out</h4><div class="tags"><span class="g">Taking it out: no tax</span><span class="r">Interest: taxed</span></div><ul><li>It's your own cash, so pulling it out is never taxed.</li><li>The tax is on the <b>interest</b> you earned. It counts as income that year, whether you take it out or not.</li></ul><div class="eg">Earned $200 of interest? That $200 is added to your income and taxed like pay.</div></div>
  <div class="facts"><div><span class="sm mute">Limit</span><b>None</b></div><div><span class="sm mute">Risk</span><b>Very low</b></div></div>
 </div></details>
@@ -240,13 +240,9 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 
 <details class="pg"><summary><i class="bd" style="--c:#4b6b88">H</i><div><h3>Hedged or not?</h3><small>When you buy US stocks</small></div></summary><div class="in">
  <div class="say">Buying US stocks means you're also betting on the US dollar. <b>Hedged</b> is a shield that blocks the dollar's ups and downs. <b>Not hedged</b> means you feel them.</div>
- <div class="try" style="border:0;margin:0;padding:0">
-  <label for="mk">US stocks this year <output id="mkO"></output></label><input id="mk" type="range" min="-30" max="30" value="10">
-  <label for="cur">US dollar vs ours <output id="curO"></output></label><input id="cur" type="range" min="-15" max="15" value="-5">
-  <div class="bar"><span>Hedged</span><div class="tr"><i class="h" id="hb"></i><b></b></div><span class="num" id="hv"></span></div>
-  <div class="bar"><span>Not hedged</span><div class="tr"><i id="ub"></i><b></b></div><span class="num" id="uv"></span></div>
-  <div class="say" id="fxSay" style="margin-bottom:0"></div>
- </div>
+ <h4>Example: US stocks go up 10%</h4>
+ <div class="facts"><div><span class="sm mute">Dollar falls 5%</span><b>Hedged +10%</b><span class="sm">Not hedged about +4.5%</span></div><div><span class="sm mute">Dollar rises 5%</span><b>Hedged +10%</b><span class="sm">Not hedged about +15.5%</span></div></div>
+ <p class="sm mute" style="margin:8px 0 0">Hedged ignores the dollar. Not hedged gets a boost or a hit from it.</p>
  <ul style="margin-top:12px"><li>Hedged: XSP, XQQ, ZQQ. Not hedged: VFV, ZSP, XUS.</li><li>Hedging costs a little each year.</li><li>Over many years the dollar's swings tend to even out, so lots of people skip the shield for stocks.</li></ul>
 </div></details>
 
@@ -259,10 +255,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
  <div class="step"><i>2</i><p><b>It pays you cash</b> a few times a year (ETFs: often monthly). On an ETF it's called a <b>distribution</b>.</p></div>
  <div class="step"><i>3</i><p><b>Spend it or reinvest it.</b> Most brokers can buy more shares with it automatically. That's called <b>DRIP</b>, and it helps your money snowball.</p></div>
  <p class="sm mute" style="margin:8px 0 0"><b>Yield</b> = how much it pays a year, as a % of the price. A 3% yield means about $3 a year for every $100 you own.</p>
- <div class="try"><b>Try it</b>
-  <label for="dv">I own <output id="dvO" class="num"></output></label><input id="dv" type="range" min="1000" max="100000" step="1000" value="10000">
-  <label for="dy">Pays each year <output id="dyO"></output></label><input id="dy" type="range" min="0" max="8" step="0.5" value="3">
-  <div class="cmp"><div><span class="sm mute">Per year</span><b class="num" id="dY"></b></div><div><span class="sm mute">Per month, about</span><b class="num" id="dM"></b></div></div></div>
+ <div class="facts"><div><span class="sm mute">Example: you own</span><b>$10,000</b></div><div><span class="sm mute">It pays 3% a year</span><b>$300</b><span class="sm">About $25 a month</span></div></div>
  <h4>Good to know</h4>
  <ul><li><b>Not free money.</b> When it pays out, the share price drops by about that amount. You got cash, but the share is worth a bit less.</li><li><b>A huge yield is a warning.</b> It often means the price crashed. Companies can also stop paying.</li><li><b>Low or no dividend is fine.</b> Tech funds like XQQ pay very little because the companies reinvest their profit to grow.</li></ul>
  <h4>Tax</h4>
@@ -299,7 +292,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 </div></details>
 
 <details class="pg"><summary><i class="bd" style="--c:#26874c">$</i><div><h3>Where to buy</h3><small>Brokers and banks</small></div></summary><div class="in">
- <div class="say">A broker is the app or website where you buy. The big difference between them is what they charge you. Check they're CIPF members before you deposit. <a href="#safety">Why</a></div>
+ <div class="say">A broker is the app or website where you buy. The big difference between them is what they charge you. Check they're CIPF members (it protects your investments if the broker fails) before you deposit.</div>
 
  <h4>Easiest start: $0 per trade</h4>
  <div class="brk"><h4>Wealthsimple</h4>
@@ -345,23 +338,13 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
   <b>Trading</b><span>Charged each time you buy or sell. Now $0 at Wealthsimple, Questrade and Qtrade. Bank brokers mostly still charge.</span>
   <b>Currency</b><span>Charged when your Canadian dollars turn into US dollars. About 1.5% at Wealthsimple on US-listed buys.</span>
  </div>
- <div class="try"><b>See the leak</b>
-  <label for="fm">I invest each month <output id="fmO" class="num"></output></label><input id="fm" type="range" min="50" max="2000" step="50" value="300">
-  <label for="fy">For this many years <output id="fyO"></output></label><input id="fy" type="range" min="5" max="40" value="30">
-  <div class="cmp"><div><span class="sm mute">ETF fee, 0.2%</span><b class="num" id="fa"></b></div><div><span class="sm mute">Mutual fund fee, 2%</span><b class="num" id="fb"></b></div></div>
-  <div class="say" id="fSay" style="margin-bottom:0"></div>
-  <p class="src">Pretend example: it assumes 6% a year before fees. Real returns change every year.</p></div>
+ <h4>See the leak</h4>
+ <div class="facts"><div><span class="sm mute">ETF fee, 0.2%</span><b>$290,080</b></div><div><span class="sm mute">Mutual fund fee, 2%</span><b>$208,215</b></div></div>
+ <p class="sm mute" style="margin:8px 0 0">Saving $300 a month for 30 years. The higher fee leaves you about $81,865 short, with the same money in and the same market. Pretend example: assumes 6% a year before fees.</p>
  <ul style="margin-top:12px"><li>Cheapest habit: buy a low-fee ETF, buy a Canadian-listed one, sell rarely.</li></ul>
 </div></details>
 
 <h2 class="s" id="s5">Good to know</h2>
-
-<details class="pg" id="safety"><summary><i class="bd" style="--c:#26874c">OK</i><div><h3>Is my money safe?</h3><small>If the bank or broker fails</small></div></summary><div class="in">
- <div class="say">Two safety nets. Neither protects you from the market going down.</div>
- <div class="facts"><div><span class="sm mute">Savings (CDIC)</span><b class="num">$100,000</b></div><div><span class="sm mute">Investing (CIPF)</span><b class="num">$1 million</b></div></div>
- <ul style="margin-top:12px"><li><b>CDIC</b> covers bank savings if the bank fails.</li><li><b>CIPF</b> covers your investments if your broker fails. It's counted separately for regular and TFSA accounts, retirement accounts, and RESPs.</li><li>Neither covers a loss because your investments dropped.</li></ul>
- <p class="src"><a href="https://www.cipf.ca/cipf-coverage/about-cipf-coverage" target="_blank" rel="noopener">CIPF coverage</a> · <a href="https://www.cdic.ca" target="_blank" rel="noopener">CDIC</a></p>
-</div></details>
 
 <details class="pg"><summary><i class="bd" style="--c:#4b6b88">→</i><div><h3>Links to check things</h3><small>The official sources</small></div></summary><div class="in">
  <ul class="links">
@@ -386,20 +369,6 @@ const room=()=>{const a=+$('age').value,s=Math.max(2009,2027-a+18);let t=0;for(l
  if(a<18){$('room').textContent='$0';$('roomN').textContent='It starts the year you turn 18.';return}
  $('room').textContent=fmt(t);$('roomN').textContent='Counting from '+s+' to 2027. Take away anything you already put in. Check CRA My Account for the exact number.'};
 $('age').addEventListener('input',room);room();
-const fx=()=>{const m=+$('mk').value/100,c=+$('cur').value/100,u=(1+m)*(1+c)-1,h=m;
- const sg=v=>(v>=0?'+':'')+(v*100).toFixed(1).replace('.0','')+'%';
- $('mkO').textContent=sg(m);$('curO').textContent=sg(c);
- const bar=(el,v)=>{const w=Math.min(Math.abs(v)*130,v>=0?60:40);el.style.left=(v>=0?40:40-w)+'%';el.style.width=w+'%'};
- bar($('hb'),h);bar($('ub'),u);$('hv').textContent=sg(h);$('uv').textContent=sg(u);
- $('fxSay').textContent=c<0?'Our dollar got stronger, so the shield helped!':c>0?'Our dollar got weaker, so going without the shield did better.':'The dollar stayed put, so both are the same.'};
-['mk','cur'].forEach(id=>$(id).addEventListener('input',fx));fx();
-const fv=(c,y,fee)=>{const i=(0.06-fee)/12,n=y*12;return c*((Math.pow(1+i,n)-1)/i)};
-const fe=()=>{const c=+$('fm').value,y=+$('fy').value,a=fv(c,y,0.002),b=fv(c,y,0.02);
- $('fmO').textContent=fmt(c);$('fyO').textContent=y;$('fa').textContent=fmt(a);$('fb').textContent=fmt(b);
- $('fSay').textContent='The higher fee leaves you about '+fmt(a-b)+' short. Same money in, same market.'};
-['fm','fy'].forEach(id=>$(id).addEventListener('input',fe));fe();
-const dd=()=>{const a=+$('dv').value,y=+$('dy').value;$('dvO').textContent=fmt(a);$('dyO').textContent=y+'%';$('dY').textContent=fmt(a*y/100);$('dM').textContent=fmt(a*y/1200)};
-['dv','dy'].forEach(id=>$(id).addEventListener('input',dd));dd();
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}}));
 }
 </script>
